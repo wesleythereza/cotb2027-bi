@@ -1,0 +1,67 @@
+{
+  "csv_hashes_match_reexecucao": true,
+  "hash_match_detail": {
+    "olist_customers_dataset.csv": true,
+    "olist_order_items_dataset.csv": true,
+    "olist_order_payments_dataset.csv": true,
+    "olist_order_reviews_dataset.csv": true,
+    "olist_orders_dataset.csv": true,
+    "olist_products_dataset.csv": true,
+    "olist_sellers_dataset.csv": true,
+    "product_category_name_translation.csv": true
+  },
+  "n_reviews_csv": 99224,
+  "diagnostico_recorte_q4": {
+    "n_pre_entrega_dia_civil": 4235,
+    "pct_atrasados_entre_pre_dia": 96.43,
+    "media_nota_pre_dia": 1.7077,
+    "n_pre_entrega_timestamp_estrito": 4648,
+    "pct_atrasados_entre_pre_ts": 96.19,
+    "media_nota_pre_ts": 1.741
+  },
+  "populacao_disponivel": {
+    "n_total": 95560,
+    "n_no_prazo": 89182,
+    "n_atrasado": 6378,
+    "media_geral": 4.1563,
+    "media_no_prazo": 4.2912,
+    "media_atrasado": 2.2706,
+    "diff_medias": 2.0205,
+    "mann_whitney_U": 465901794.5,
+    "p_value": 0.0,
+    "rank_bisserial": 0.6382,
+    "pct_notas_1_2_no_prazo": 9.25,
+    "pct_notas_1_2_atraso_8_14": 80.15,
+    "n_atraso_8_14": 1446
+  },
+  "filtro_pos_entrega_dia_civil": {
+    "n_total": 91325,
+    "n_no_prazo": 89031,
+    "n_atrasado": 2294,
+    "media_geral": 4.2698,
+    "media_no_prazo": 4.2919,
+    "media_atrasado": 3.4141,
+    "diff_medias": 0.8778,
+    "mann_whitney_U": 135993597.5,
+    "p_value": 3.1810857552449413e-214,
+    "rank_bisserial": 0.3317,
+    "pct_notas_1_2_no_prazo": 9.23,
+    "pct_notas_1_2_atraso_8_14": 36.84,
+    "n_atraso_8_14": 76
+  },
+  "filtro_pos_entrega_timestamp_estrito": {
+    "n_total": 90912,
+    "n_no_prazo": 89005,
+    "n_atrasado": 1907,
+    "media_geral": 4.2798,
+    "media_no_prazo": 4.2918,
+    "media_atrasado": 3.7195,
+    "diff_medias": 0.5723,
+    "mann_whitney_U": 106011698.5,
+    "p_value": 2.724933687621732e-102,
+    "rank_bisserial": 0.2492,
+    "pct_notas_1_2_no_prazo": 9.23,
+    "pct_notas_1_2_atraso_8_14": 26.32,
+    "n_atraso_8_14": 57
+  }
+}

@@ -1,17 +1,14 @@
 """
-Bateria de 14 casos determinísticos para quatro comparadores de resultados:
+Bateria de 14 casos determinísticos para seis comparadores de resultados:
 
-1. Comparador legado (analise.py): mesmo formato tabular e numpy.allclose sobre as colunas numéricas,
-   com tolerâncias padrão e equal_nan=True; não compara nomes de colunas, chaves textuais nem cardinalidade escalar.
-2. pandas.testing.assert_frame_equal(check_like=True): prática corrente em Python com tolerância relativa padrão
-   (rtol=1e-5, atol=1e-8); verifica esquema e rótulos, mas depende da ordem do índice, aceita NaN pareado,
-   aceita erro monetário dentro de rtol e não impõe unicidade/cardinalidade escalar quando ambos os lados duplicam.
-3. SQL EXCEPT ALL simétrico (DuckDB): comparação relacional de multiconjuntos (ignora ordem de linhas e verifica
-   colunas), mas usa igualdade exata (sem tolerância monetária), trata NaN/NULL pareados como iguais no EXCEPT ALL
-   e não impõe restrição de cardinalidade escalar (1 linha) quando ambos os lados têm linhas duplicadas.
-4. Comparador por contrato (contrato.py): colunas esperadas, chaves únicas e não nulas (ou exatamente 1 linha em
-   consultas escalares), medidas finitas, mesmo conjunto de chaves e correspondência após ordenação por chave, com
-   tolerância absoluta de R$ 0,005 ('monetaria') ou 1e-9 ('exata') e tolerância relativa zero.
+1. original (analise.py): numpy.allclose sobre colunas numéricas (sem chaves).
+2. pandas_padrao: pandas.testing.assert_frame_equal(check_like=True) com parâmetros padrão (rtol=1e-5, atol=1e-8).
+3. sql_padrao: SQL EXCEPT ALL simétrico (igualdade exata, sem tolerância monetária).
+4. pandas_configurado: ordenação por chave + reset_index(drop=True) +
+   assert_frame_equal(check_exact=False, rtol=0.0, atol=0.005).
+5. sql_configurado: arredondamento monetário (ROUND(col, 2)) antes do SQL EXCEPT ALL simétrico.
+6. contrato (contrato.py): colunas esperadas, chaves únicas e não nulas (ou exatamente 1 linha em
+   consultas escalares), medidas finitas, mesmo conjunto de chaves e tolerância absoluta (R$ 0,005 ou 1e-9).
 
 Uso: python bateria_comparadores.py <pasta_de_saida>
 Grava bateria_comparadores.json e bateria_comparadores.csv.
@@ -38,7 +35,7 @@ def original(a, b):
                                                   b.select_dtypes('number').values.astype(float), equal_nan=True))
 
 
-def pandas_assert(a, b):
+def pandas_padrao(a, b):
     """pandas.testing.assert_frame_equal(check_like=True) com parâmetros padrão."""
     try:
         pd.testing.assert_frame_equal(a, b, check_like=True)
@@ -47,8 +44,25 @@ def pandas_assert(a, b):
         return False
 
 
-def sql_except_all(a, b):
-    """Comparação relacional simétrica de multiconjuntos (SQL EXCEPT ALL; usa DuckDB ou fallback SQLite equivalente)."""
+def pandas_configurado(a, b, keys):
+    """pandas.testing.assert_frame_equal ordenado por chave com rtol=0 e atol=0.005."""
+    try:
+        if list(a.columns) != list(b.columns):
+            return False
+        a2, b2 = a.copy(), b.copy()
+        if keys:
+            a2 = a2.sort_values(keys, na_position='last').reset_index(drop=True)
+            b2 = b2.sort_values(keys, na_position='last').reset_index(drop=True)
+        else:
+            a2 = a2.reset_index(drop=True)
+            b2 = b2.reset_index(drop=True)
+        pd.testing.assert_frame_equal(a2, b2, check_exact=False, rtol=0.0, atol=0.005)
+        return True
+    except (AssertionError, KeyError, TypeError):
+        return False
+
+
+def _exec_except_all(a, b):
     if list(a.columns) != list(b.columns):
         return False
     if duckdb is not None:
@@ -65,7 +79,6 @@ def sql_except_all(a, b):
         n_diff = con.execute(q).fetchone()[0]
         con.close()
         return bool(n_diff == 0)
-    # Fallback SQL padrão (SQLite 3): multiconjunto exato via ROW_NUMBER() OVER (PARTITION BY cols) + EXCEPT
     con = sqlite3.connect(':memory:')
     a.to_sql('ta', con, index=False, if_exists='replace')
     b.to_sql('tb', con, index=False, if_exists='replace')
@@ -82,6 +95,23 @@ def sql_except_all(a, b):
     n_diff = con.execute(q).fetchone()[0]
     con.close()
     return bool(n_diff == 0)
+
+
+def sql_padrao(a, b):
+    """SQL EXCEPT ALL simétrico sem arredondamento."""
+    return _exec_except_all(a, b)
+
+
+def sql_configurado(a, b, meas):
+    """SQL EXCEPT ALL simétrico com ROUND(col, 2) nas medidas monetárias."""
+    if list(a.columns) != list(b.columns):
+        return False
+    a2, b2 = a.copy(), b.copy()
+    for col, tipo in meas.items():
+        if tipo == 'monetaria' and col in a2.columns and col in b2.columns:
+            a2[col] = a2[col].round(2)
+            b2[col] = b2[col].round(2)
+    return _exec_except_all(a2, b2)
 
 
 def c(f):
@@ -112,20 +142,26 @@ casos = [
 rows = []
 for cid, desc, ref, cand, keys, meas, esperado in casos:
     o = original(ref, cand)
-    p = pandas_assert(ref, cand)
-    s = sql_except_all(ref, cand)
+    pp = pandas_padrao(ref, cand)
+    sp = sql_padrao(ref, cand)
+    pc = pandas_configurado(ref, cand, keys)
+    sc = sql_configurado(ref, cand, meas)
     k = compara(ref, cand, keys, meas)['equivalente']
     rows.append({
         'caso': cid,
         'transformacao': desc,
         'esperado': 'aceitar' if esperado else 'rejeitar',
         'original': 'aceitar' if o else 'rejeitar',
-        'pandas_assert': 'aceitar' if p else 'rejeitar',
-        'sql_except_all': 'aceitar' if s else 'rejeitar',
+        'pandas_padrao': 'aceitar' if pp else 'rejeitar',
+        'sql_padrao': 'aceitar' if sp else 'rejeitar',
+        'pandas_configurado': 'aceitar' if pc else 'rejeitar',
+        'sql_configurado': 'aceitar' if sc else 'rejeitar',
         'contrato': 'aceitar' if k else 'rejeitar',
         'original_correto': o == esperado,
-        'pandas_assert_correto': p == esperado,
-        'sql_except_all_correto': s == esperado,
+        'pandas_padrao_correto': pp == esperado,
+        'sql_padrao_correto': sp == esperado,
+        'pandas_configurado_correto': pc == esperado,
+        'sql_configurado_correto': sc == esperado,
         'contrato_correto': k == esperado,
     })
 
@@ -137,18 +173,14 @@ res = {
         'violacoes': int((df.esperado == 'rejeitar').sum()),
         'controles_validos': int((df.esperado == 'aceitar').sum()),
         'acertos_original': int(df.original_correto.sum()),
-        'violacoes_aceitas_pelo_original': int(((df.esperado == 'rejeitar') & (df.original == 'aceitar')).sum()),
-        'validos_rejeitados_pelo_original': int(((df.esperado == 'aceitar') & (df.original == 'rejeitar')).sum()),
-        'acertos_pandas_assert': int(df.pandas_assert_correto.sum()),
-        'violacoes_aceitas_pelo_pandas_assert': int(((df.esperado == 'rejeitar') & (df.pandas_assert == 'aceitar')).sum()),
-        'validos_rejeitados_pelo_pandas_assert': int(((df.esperado == 'aceitar') & (df.pandas_assert == 'rejeitar')).sum()),
-        'acertos_sql_except_all': int(df.sql_except_all_correto.sum()),
-        'violacoes_aceitas_pelo_sql_except_all': int(((df.esperado == 'rejeitar') & (df.sql_except_all == 'aceitar')).sum()),
-        'validos_rejeitados_pelo_sql_except_all': int(((df.esperado == 'aceitar') & (df.sql_except_all == 'rejeitar')).sum()),
+        'acertos_pandas_padrao': int(df.pandas_padrao_correto.sum()),
+        'acertos_sql_padrao': int(df.sql_padrao_correto.sum()),
+        'acertos_pandas_configurado': int(df.pandas_configurado_correto.sum()),
+        'acertos_sql_configurado': int(df.sql_configurado_correto.sum()),
         'acertos_contrato': int(df.contrato_correto.sum()),
     }
 }
 df.to_csv(os.path.join(OUT, 'bateria_comparadores.csv'), index=False)
 json.dump(res, open(os.path.join(OUT, 'bateria_comparadores.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print(df[['caso', 'transformacao', 'esperado', 'original', 'pandas_assert', 'sql_except_all', 'contrato']].to_string(index=False))
+print(df[['caso', 'esperado', 'original', 'pandas_padrao', 'sql_padrao', 'pandas_configurado', 'sql_configurado', 'contrato']].to_string(index=False))
 print(res['resumo'])
