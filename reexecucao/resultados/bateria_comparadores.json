@@ -5,8 +5,12 @@
    "transformacao": "Tabelas idênticas",
    "esperado": "aceitar",
    "original": "aceitar",
+   "pandas_assert": "aceitar",
+   "sql_except_all": "aceitar",
    "contrato": "aceitar",
    "original_correto": true,
+   "pandas_assert_correto": true,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -14,8 +18,12 @@
    "transformacao": "Linhas reordenadas",
    "esperado": "aceitar",
    "original": "rejeitar",
+   "pandas_assert": "rejeitar",
+   "sql_except_all": "aceitar",
    "contrato": "aceitar",
    "original_correto": false,
+   "pandas_assert_correto": false,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -23,8 +31,12 @@
    "transformacao": "Diferença de R$ 0,001",
    "esperado": "aceitar",
    "original": "aceitar",
+   "pandas_assert": "aceitar",
+   "sql_except_all": "rejeitar",
    "contrato": "aceitar",
    "original_correto": true,
+   "pandas_assert_correto": true,
+   "sql_except_all_correto": false,
    "contrato_correto": true
   },
   {
@@ -32,8 +44,12 @@
    "transformacao": "Rótulos GO/SP trocados",
    "esperado": "rejeitar",
    "original": "aceitar",
+   "pandas_assert": "rejeitar",
+   "sql_except_all": "rejeitar",
    "contrato": "rejeitar",
    "original_correto": false,
+   "pandas_assert_correto": true,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -41,8 +57,12 @@
    "transformacao": "Acréscimo de R$ 1 em R$ 150",
    "esperado": "rejeitar",
    "original": "rejeitar",
+   "pandas_assert": "rejeitar",
+   "sql_except_all": "rejeitar",
    "contrato": "rejeitar",
    "original_correto": true,
+   "pandas_assert_correto": true,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -50,8 +70,12 @@
    "transformacao": "Redistribuição com total igual",
    "esperado": "rejeitar",
    "original": "rejeitar",
+   "pandas_assert": "rejeitar",
+   "sql_except_all": "rejeitar",
    "contrato": "rejeitar",
    "original_correto": true,
+   "pandas_assert_correto": true,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -59,8 +83,12 @@
    "transformacao": "Acréscimo de R$ 1 em R$ 1 milhão",
    "esperado": "rejeitar",
    "original": "aceitar",
+   "pandas_assert": "aceitar",
+   "sql_except_all": "rejeitar",
    "contrato": "rejeitar",
    "original_correto": false,
+   "pandas_assert_correto": false,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -68,8 +96,12 @@
    "transformacao": "Chave duplicada",
    "esperado": "rejeitar",
    "original": "aceitar",
+   "pandas_assert": "rejeitar",
+   "sql_except_all": "rejeitar",
    "contrato": "rejeitar",
    "original_correto": false,
+   "pandas_assert_correto": true,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -77,8 +109,12 @@
    "transformacao": "Chave nula",
    "esperado": "rejeitar",
    "original": "aceitar",
+   "pandas_assert": "rejeitar",
+   "sql_except_all": "rejeitar",
    "contrato": "rejeitar",
    "original_correto": false,
+   "pandas_assert_correto": true,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -86,8 +122,12 @@
    "transformacao": "NaN correspondente nas medidas",
    "esperado": "rejeitar",
    "original": "aceitar",
+   "pandas_assert": "aceitar",
+   "sql_except_all": "aceitar",
    "contrato": "rejeitar",
    "original_correto": false,
+   "pandas_assert_correto": false,
+   "sql_except_all_correto": false,
    "contrato_correto": true
   },
   {
@@ -95,8 +135,12 @@
    "transformacao": "Linha ausente",
    "esperado": "rejeitar",
    "original": "rejeitar",
+   "pandas_assert": "rejeitar",
+   "sql_except_all": "rejeitar",
    "contrato": "rejeitar",
    "original_correto": true,
+   "pandas_assert_correto": true,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -104,8 +148,12 @@
    "transformacao": "Medida renomeada",
    "esperado": "rejeitar",
    "original": "aceitar",
+   "pandas_assert": "rejeitar",
+   "sql_except_all": "rejeitar",
    "contrato": "rejeitar",
    "original_correto": false,
+   "pandas_assert_correto": true,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -113,8 +161,12 @@
    "transformacao": "Fronteira monetária (+R$ 0,006 em R$ 1 milhão)",
    "esperado": "rejeitar",
    "original": "aceitar",
+   "pandas_assert": "aceitar",
+   "sql_except_all": "rejeitar",
    "contrato": "rejeitar",
    "original_correto": false,
+   "pandas_assert_correto": false,
+   "sql_except_all_correto": true,
    "contrato_correto": true
   },
   {
@@ -122,8 +174,12 @@
    "transformacao": "Escalar (Q5) com 2 linhas duplicadas",
    "esperado": "rejeitar",
    "original": "aceitar",
+   "pandas_assert": "aceitar",
+   "sql_except_all": "aceitar",
    "contrato": "rejeitar",
    "original_correto": false,
+   "pandas_assert_correto": false,
+   "sql_except_all_correto": false,
    "contrato_correto": true
   }
  ],
@@ -134,6 +190,12 @@
   "acertos_original": 5,
   "violacoes_aceitas_pelo_original": 8,
   "validos_rejeitados_pelo_original": 1,
+  "acertos_pandas_assert": 9,
+  "violacoes_aceitas_pelo_pandas_assert": 4,
+  "validos_rejeitados_pelo_pandas_assert": 1,
+  "acertos_sql_except_all": 11,
+  "violacoes_aceitas_pelo_sql_except_all": 2,
+  "validos_rejeitados_pelo_sql_except_all": 1,
   "acertos_contrato": 14
  }
 }
