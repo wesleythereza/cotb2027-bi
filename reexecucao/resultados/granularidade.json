@@ -1,0 +1,46 @@
+{
+ "recompra": {
+  "por_customer_id": {
+   "clientes": 97910,
+   "recompraram": 0,
+   "taxa_pct": 0.0
+  },
+  "por_pessoa": {
+   "clientes": 94707,
+   "recompraram": 2875,
+   "taxa_pct": 3.04
+  }
+ },
+ "granularidade": {
+  "UF": {
+   "recorrentes": 2875,
+   "recorrentes_com_mudanca": 36,
+   "pct_recorrentes_com_mudanca": 1.3,
+   "pedidos_reatribuidos": 39,
+   "valor_reatribuido": 5890.29,
+   "pct_valor": 0.044,
+   "unidades": 27,
+   "unidades_com_contagem_diferente": 16
+  },
+  "municipio": {
+   "recorrentes": 2875,
+   "recorrentes_com_mudanca": 116,
+   "pct_recorrentes_com_mudanca": 4.0,
+   "pedidos_reatribuidos": 123,
+   "valor_reatribuido": 17313.58,
+   "pct_valor": 0.129,
+   "unidades": 4083,
+   "unidades_com_contagem_diferente": 133
+  },
+  "CEP": {
+   "recorrentes": 2875,
+   "recorrentes_com_mudanca": 240,
+   "pct_recorrentes_com_mudanca": 8.3,
+   "pedidos_reatribuidos": 259,
+   "valor_reatribuido": 37340.88,
+   "pct_valor": 0.278,
+   "unidades": 14886,
+   "unidades_com_contagem_diferente": 435
+  }
+ }
+}

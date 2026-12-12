@@ -1,0 +1,32 @@
+{
+  "fixture_is_synthetic": true,
+  "duckdb_version": "1.5.6",
+  "historical": [
+    {
+      "uf": "GO",
+      "valor": 150.0
+    },
+    {
+      "uf": "SP",
+      "valor": 200.0
+    }
+  ],
+  "latest": [
+    {
+      "uf": "GO",
+      "valor": 50.0
+    },
+    {
+      "uf": "SP",
+      "valor": 300.0
+    }
+  ],
+  "tests": {
+    "total_preserved": true,
+    "geographic_semantics_differ": true,
+    "numeric_only_misses_label_swap": true,
+    "keyed_comparison_rejects_swap": true,
+    "keyed_comparison_accepts_row_reorder": true,
+    "absolute_half_cent_tolerance": true
+  }
+}

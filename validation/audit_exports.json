@@ -1,0 +1,51 @@
+{
+  "forecast_recalculated": {
+    "Ingênuo (último valor)": {
+      "MAE": 43507.07666666549,
+      "RMSE": 51754.66888606399,
+      "MAPE": 20.513735849996277
+    },
+    "Média móvel (4 semanas)": {
+      "MAE": 37906.46499999926,
+      "RMSE": 46179.247052312174,
+      "MAPE": 21.0434924473064
+    },
+    "Holt amortecido": {
+      "MAE": 46134.122690470074,
+      "RMSE": 58354.946403492344,
+      "MAPE": 27.624852925837544
+    },
+    "Suavização exponencial simples": {
+      "MAE": 44061.611472127435,
+      "RMSE": 52303.04635474585,
+      "MAPE": 20.69280200196975
+    },
+    "ARIMA(1,1,1)": {
+      "MAE": 37900.417139956284,
+      "RMSE": 45249.77477649243,
+      "MAPE": 20.425801561715677
+    }
+  },
+  "weekly_count": 86,
+  "diagnostic_effect_recalculated": 0.6390897568341467,
+  "q4_total": 96204,
+  "q4_late": 6532,
+  "customer_overcount_pct": 3.382009777524364,
+  "forecast_interval_coverage": 1.0,
+  "forecast_interval_mean_width": 190432.81335697928,
+  "speed_ratios": {
+    "Q1": 4.038995726495727,
+    "Q2": 2.579139504563233,
+    "Q3": 5.036574487065121,
+    "Q4": 3.1997084548104953,
+    "Q5": 6.522184300341297
+  },
+  "original_hashes": {
+    "analise.py": "558e56982ba94ec1e8ce93f933595c78e604fc3ab87b34fd47acd9bcf014e102",
+    "etl.py": "401c07e98ca1cfe59958282eb8823c5afb3be6fa8ba8e1d0028a16edca49c7d1",
+    "figuras.py": "76065b14109f2d36e7effd07cbd16403e48c5cf2fb75dc19622e61f558713934"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  }
+}

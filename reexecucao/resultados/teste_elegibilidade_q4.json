@@ -1,0 +1,20 @@
+{
+  "fixture_is_synthetic": true,
+  "equivalencia_origem_vs_dw_disponivel": true,
+  "media_disponivel": 3.3333,
+  "invariante_pos_entrega_sobre_disponivel": {
+    "passou": false,
+    "violacoes": [
+      "P1"
+    ]
+  },
+  "pedidos_elegiveis_pos_entrega": [
+    "P2",
+    "P3"
+  ],
+  "media_pos_entrega": 4.5,
+  "invariante_pos_entrega_sobre_filtrada": {
+    "passou": true,
+    "violacoes": []
+  }
+}

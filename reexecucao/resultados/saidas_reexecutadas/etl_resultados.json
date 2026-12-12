@@ -1,0 +1,106 @@
+{
+  "staging": {
+    "orders": 99441,
+    "order_items": 112650,
+    "customers": 99441,
+    "products": 32951,
+    "sellers": 3095,
+    "payments": 103886,
+    "reviews": 99224,
+    "cat_translation": 71
+  },
+  "qualidade_antes": {
+    "produtos_total": 32951,
+    "produtos_sem_categoria": 610,
+    "categorias_sem_traducao": 2,
+    "produtos_sem_peso": 6,
+    "customer_id_distintos": 99441,
+    "clientes_unicos_reais": 96096,
+    "cidades_vendedor_distintas": 611,
+    "cidades_vendedor_formato_invalido": 20,
+    "pedidos_total": 99441,
+    "pedidos_mais_de_uma_avaliacao": 547,
+    "entregues_sem_data_entrega": 8,
+    "pedidos_sem_aprovacao": 160,
+    "coleta_antes_da_compra": 166,
+    "pedidos_sem_itens": 775,
+    "pagamentos_tipo_indefinido": 3,
+    "pedidos_divergencia_pagamento": 380
+  },
+  "qualidade_depois": {
+    "produtos_sem_categoria": 0,
+    "produtos_membro_sem_categoria": 610,
+    "categorias_sem_traducao": 0,
+    "linhas_dim_cliente": 96096,
+    "cidades_vendedor_distintas": 584,
+    "cidades_vendedor_formato_invalido": 0,
+    "pedidos_mais_de_uma_avaliacao": 0,
+    "pedidos_sinalizados_inconsistencia": 174,
+    "orfaos_fato_vendas": 0,
+    "orfaos_fato_pedidos": 0,
+    "linhas_fato_vendas": 112650,
+    "linhas_fato_pedidos": 99441,
+    "linhas_dim_produto": 32951,
+    "linhas_dim_vendedor": 3095,
+    "linhas_dim_tempo": 1096,
+    "soma_valor_item_stg": 13591643.7,
+    "soma_valor_item_dw": 13591643.7,
+    "soma_frete_stg": 2251909.54,
+    "soma_frete_dw": 2251909.54
+  },
+  "tempos_etl_s": {
+    "staging": 1.02,
+    "transformacao_carga": 1.58,
+    "total": 2.65
+  },
+  "amostra_limpeza_cidades": [
+    [
+      "04482255",
+      "nao informado"
+    ],
+    [
+      "auriflama/sp",
+      "auriflama"
+    ],
+    [
+      "barbacena/ minas gerais",
+      "barbacena"
+    ],
+    [
+      "carapicuiba / sao paulo",
+      "carapicuiba"
+    ],
+    [
+      "cariacica / es",
+      "cariacica"
+    ],
+    [
+      "jacarei / sao paulo",
+      "jacarei"
+    ],
+    [
+      "maua/sao paulo",
+      "maua"
+    ],
+    [
+      "mogi das cruzes / sp",
+      "mogi das cruzes"
+    ],
+    [
+      "novo hamburgo, rio grande do sul, brasil",
+      "novo hamburgo"
+    ],
+    [
+      "pinhais/pr",
+      "pinhais"
+    ],
+    [
+      "ribeirao preto / sao paulo",
+      "ribeirao preto"
+    ],
+    [
+      "rio de janeiro / rio de janeiro",
+      "rio de janeiro"
+    ]
+  ]
+}

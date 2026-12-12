@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "caso": "C01",
+   "transformacao": "Tabelas idênticas",
+   "esperado": "aceitar",
+   "original": "aceitar",
+   "contrato": "aceitar",
+   "original_correto": true,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C02",
+   "transformacao": "Linhas reordenadas",
+   "esperado": "aceitar",
+   "original": "rejeitar",
+   "contrato": "aceitar",
+   "original_correto": false,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C03",
+   "transformacao": "Diferença de R$ 0,001",
+   "esperado": "aceitar",
+   "original": "aceitar",
+   "contrato": "aceitar",
+   "original_correto": true,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C04",
+   "transformacao": "Rótulos GO/SP trocados",
+   "esperado": "rejeitar",
+   "original": "aceitar",
+   "contrato": "rejeitar",
+   "original_correto": false,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C05",
+   "transformacao": "Acréscimo de R$ 1 em R$ 150",
+   "esperado": "rejeitar",
+   "original": "rejeitar",
+   "contrato": "rejeitar",
+   "original_correto": true,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C06",
+   "transformacao": "Redistribuição com total igual",
+   "esperado": "rejeitar",
+   "original": "rejeitar",
+   "contrato": "rejeitar",
+   "original_correto": true,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C07",
+   "transformacao": "Acréscimo de R$ 1 em R$ 1 milhão",
+   "esperado": "rejeitar",
+   "original": "aceitar",
+   "contrato": "rejeitar",
+   "original_correto": false,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C08",
+   "transformacao": "Chave duplicada",
+   "esperado": "rejeitar",
+   "original": "aceitar",
+   "contrato": "rejeitar",
+   "original_correto": false,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C09",
+   "transformacao": "Chave nula",
+   "esperado": "rejeitar",
+   "original": "aceitar",
+   "contrato": "rejeitar",
+   "original_correto": false,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C10",
+   "transformacao": "NaN correspondente nas medidas",
+   "esperado": "rejeitar",
+   "original": "aceitar",
+   "contrato": "rejeitar",
+   "original_correto": false,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C11",
+   "transformacao": "Linha ausente",
+   "esperado": "rejeitar",
+   "original": "rejeitar",
+   "contrato": "rejeitar",
+   "original_correto": true,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C12",
+   "transformacao": "Medida renomeada",
+   "esperado": "rejeitar",
+   "original": "aceitar",
+   "contrato": "rejeitar",
+   "original_correto": false,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C13",
+   "transformacao": "Fronteira monetária (+R$ 0,006 em R$ 1 milhão)",
+   "esperado": "rejeitar",
+   "original": "aceitar",
+   "contrato": "rejeitar",
+   "original_correto": false,
+   "contrato_correto": true
+  },
+  {
+   "caso": "C14",
+   "transformacao": "Escalar (Q5) com 2 linhas duplicadas",
+   "esperado": "rejeitar",
+   "original": "aceitar",
+   "contrato": "rejeitar",
+   "original_correto": false,
+   "contrato_correto": true
+  }
+ ],
+ "resumo": {
+  "total_casos": 14,
+  "violacoes": 11,
+  "controles_validos": 3,
+  "acertos_original": 5,
+  "violacoes_aceitas_pelo_original": 8,
+  "validos_rejeitados_pelo_original": 1,
+  "acertos_contrato": 14
+ }
+}

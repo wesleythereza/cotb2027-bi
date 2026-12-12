@@ -1,0 +1,305 @@
+{
+  "clientes_por_customer_id_ingenuo": 97910,
+  "benchmark": {
+    "Q1": {
+      "titulo": "Receita mensal por região do cliente",
+      "resultados_identicos": false,
+      "fonte": {
+        "linhas": 12,
+        "juncoes": 2,
+        "ctes": 0,
+        "case_when": 4,
+        "caracteres": 769,
+        "mediana_ms": 75.61,
+        "p90_ms": 86.89
+      },
+      "estrela": {
+        "linhas": 6,
+        "juncoes": 2,
+        "ctes": 0,
+        "case_when": 0,
+        "caracteres": 356,
+        "mediana_ms": 18.72,
+        "p90_ms": 20.85
+      }
+    },
+    "Q2": {
+      "titulo": "Dez categorias de maior receita",
+      "resultados_identicos": true,
+      "fonte": {
+        "linhas": 9,
+        "juncoes": 2,
+        "ctes": 0,
+        "case_when": 0,
+        "caracteres": 492,
+        "mediana_ms": 98.91,
+        "p90_ms": 111.13
+      },
+      "estrela": {
+        "linhas": 7,
+        "juncoes": 2,
+        "ctes": 0,
+        "case_when": 0,
+        "caracteres": 421,
+        "mediana_ms": 38.35,
+        "p90_ms": 54.55
+      }
+    },
+    "Q3": {
+      "titulo": "Atraso e satisfação por UF do cliente",
+      "resultados_identicos": false,
+      "fonte": {
+        "linhas": 12,
+        "juncoes": 2,
+        "ctes": 1,
+        "case_when": 1,
+        "caracteres": 683,
+        "mediana_ms": 56.46,
+        "p90_ms": 72.04
+      },
+      "estrela": {
+        "linhas": 8,
+        "juncoes": 2,
+        "ctes": 0,
+        "case_when": 1,
+        "caracteres": 403,
+        "mediana_ms": 11.21,
+        "p90_ms": 15.05
+      }
+    },
+    "Q4": {
+      "titulo": "Satisfação por faixa de atraso na entrega",
+      "resultados_identicos": true,
+      "fonte": {
+        "linhas": 14,
+        "juncoes": 1,
+        "ctes": 2,
+        "case_when": 5,
+        "caracteres": 848,
+        "mediana_ms": 21.95,
+        "p90_ms": 24.6
+      },
+      "estrela": {
+        "linhas": 7,
+        "juncoes": 1,
+        "ctes": 0,
+        "case_when": 5,
+        "caracteres": 593,
+        "mediana_ms": 6.86,
+        "p90_ms": 7.83
+      }
+    },
+    "Q5": {
+      "titulo": "Taxa de recompra de clientes",
+      "resultados_identicos": true,
+      "fonte": {
+        "linhas": 8,
+        "juncoes": 1,
+        "ctes": 1,
+        "case_when": 2,
+        "caracteres": 468,
+        "mediana_ms": 57.33,
+        "p90_ms": 62.44
+      },
+      "estrela": {
+        "linhas": 7,
+        "juncoes": 1,
+        "ctes": 1,
+        "case_when": 2,
+        "caracteres": 407,
+        "mediana_ms": 8.79,
+        "p90_ms": 9.62
+      }
+    }
+  },
+  "olap": {
+    "rollup_ano": [
+      [
+        2017,
+        6108492.27
+      ],
+      [
+        2018,
+        7341037.41
+      ]
+    ],
+    "drill_trimestre_2018": [
+      [
+        2017,
+        1,
+        733398.94
+      ],
+      [
+        2017,
+        2,
+        1286918.78
+      ],
+      [
+        2017,
+        3,
+        1681949.0
+      ],
+      [
+        2017,
+        4,
+        2406225.55
+      ],
+      [
+        2018,
+        1,
+        2764402.78
+      ],
+      [
+        2018,
+        2,
+        2849730.26
+      ],
+      [
+        2018,
+        3,
+        1726904.37
+      ]
+    ],
+    "slice_centro_oeste_uf": [
+      [
+        "DF",
+        299041.98,
+        2111
+      ],
+      [
+        "GO",
+        287173.06,
+        1989
+      ],
+      [
+        "MT",
+        156070.84,
+        900
+      ],
+      [
+        "MS",
+        116584.75,
+        707
+      ]
+    ],
+    "dice_mt_2018_pagamento": [
+      [
+        "Cartão de crédito",
+        350,
+        62598.36
+      ],
+      [
+        "Boleto bancário",
+        122,
+        14918.98
+      ],
+      [
+        "Voucher",
+        7,
+        643.79
+      ],
+      [
+        "Cartão de débito",
+        4,
+        294.39
+      ]
+    ],
+    "receita_regiao": [
+      [
+        "Sudeste",
+        8796311.43,
+        67150
+      ],
+      [
+        "Sul",
+        1929388.36,
+        13946
+      ],
+      [
+        "Nordeste",
+        1532226.27,
+        9273
+      ],
+      [
+        "Centro-Oeste",
+        858870.63,
+        5707
+      ],
+      [
+        "Norte",
+        332732.99,
+        1829
+      ]
+    ]
+  },
+  "kpis": {
+    "receita": 13449529.68,
+    "pedidos": 97910.0,
+    "clientes": 94707.0,
+    "ticket_medio": 137.37,
+    "pct_frete": 16.6,
+    "prazo_medio": 12.5,
+    "prazo_estimado_medio": 24.3,
+    "pct_atraso": 6.8,
+    "nota_media": 4.1,
+    "pct_notas_baixas": 14.2
+  },
+  "crescimento_jan_ago": {
+    "r2017": 3080850.81,
+    "r2018": 7341037.41,
+    "var_pct": 138.3
+  },
+  "diagnostico": {
+    "n_atraso": 6532,
+    "n_prazo": 89672,
+    "nota_media_atraso": 2.26,
+    "nota_media_prazo": 4.28,
+    "mediana_atraso": 1.0,
+    "mediana_prazo": 5.0,
+    "mann_whitney_U": 105699332.5,
+    "p_valor": 0.0,
+    "rank_biserial": 0.639,
+    "spearman_rho": -0.18,
+    "spearman_p": 0.0
+  },
+  "previsao": {
+    "n_treino": 74,
+    "n_teste": 12,
+    "inicio_teste": "2018-06-04",
+    "fim_teste": "2018-08-20",
+    "metricas": {
+      "Ingênuo (último valor)": {
+        "MAE": 43507.0,
+        "RMSE": 51755.0,
+        "MAPE": 20.5
+      },
+      "Média móvel (4 semanas)": {
+        "MAE": 37906.0,
+        "RMSE": 46179.0,
+        "MAPE": 21.0
+      },
+      "Holt amortecido": {
+        "MAE": 46134.0,
+        "RMSE": 58355.0,
+        "MAPE": 27.6
+      },
+      "Suavização exponencial simples": {
+        "MAE": 44062.0,
+        "RMSE": 52303.0,
+        "MAPE": 20.7
+      },
+      "ARIMA(1,1,1)": {
+        "MAE": 37900.0,
+        "RMSE": 45250.0,
+        "MAPE": 20.4
+      }
+    },
+    "arima_aic": 1759.6,
+    "arima_params": {
+      "ar.L1": 0.448,
+      "ma.L1": -0.831,
+      "sigma2": 1772740392.608
+    },
+    "cobertura_intervalo_90": 100.0
+  }
+}

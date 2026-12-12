@@ -1,0 +1,365 @@
+{
+ "csv_sha256": {
+  "olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+  "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+  "olist_order_payments_dataset.csv": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+  "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+  "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+  "olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+  "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+  "product_category_name_translation.csv": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+ },
+ "tempo_execucao_s": {
+  "etl.py": 3.0,
+  "analise.py": 14.5
+ },
+ "etl_staging_diff": {
+  "reviews": {
+   "original": 100000,
+   "reexecutado": 99224
+  }
+ },
+ "etl_qualidade_antes_diff": {
+  "pedidos_mais_de_uma_avaliacao": {
+   "original": 555,
+   "reexecutado": 547
+  }
+ },
+ "etl_qualidade_depois_diff": {},
+ "analise_kpis_diff": {
+  "pct_notas_baixas": {
+   "original": 14.2,
+   "reexecutado": 13.8
+  },
+  "nota_media": {
+   "original": 4.1,
+   "reexecutado": 4.12
+  }
+ },
+ "analise_diagnostico_diff": {
+  "n_prazo": {
+   "original": 89672,
+   "reexecutado": 89182
+  },
+  "nota_media_atraso": {
+   "original": 2.26,
+   "reexecutado": 2.27
+  },
+  "n_atraso": {
+   "original": 6532,
+   "reexecutado": 6379
+  },
+  "spearman_rho": {
+   "original": -0.18,
+   "reexecutado": -0.177
+  },
+  "mann_whitney_U": {
+   "original": 105699332.5,
+   "reexecutado": 102912849.0
+  },
+  "nota_media_prazo": {
+   "original": 4.28,
+   "reexecutado": 4.29
+  },
+  "rank_biserial": {
+   "original": 0.639,
+   "reexecutado": 0.638
+  }
+ },
+ "analise_previsao_metricas_iguais": true,
+ "clientes_ingenuo": {
+  "original": 97910,
+  "reexecutado": 97910
+ },
+ "resultados_identicos_comparador_original": {
+  "Q1": false,
+  "Q2": true,
+  "Q3": false,
+  "Q4": true,
+  "Q5": true
+ },
+ "saidas_reexec_vs_originais": {
+  "Q1": {
+   "equivalente": true,
+   "motivo": "ok",
+   "linhas": 100,
+   "celulas_diferentes": 0,
+   "max_dif": {
+    "receita": 0.0
+   }
+  },
+  "Q2": {
+   "equivalente": true,
+   "motivo": "ok",
+   "linhas": 10,
+   "celulas_diferentes": 0,
+   "max_dif": {
+    "receita": 0.0,
+    "pedidos": 0.0,
+    "preco_medio": 0.0
+   }
+  },
+  "Q3": {
+   "equivalente": false,
+   "motivo": "medidas divergentes",
+   "linhas": 27,
+   "celulas_diferentes": 24,
+   "max_dif": {
+    "pedidos_entregues": 0.0,
+    "pct_atraso": 0.0,
+    "nota_media": 0.03000000000000025
+   }
+  },
+  "Q4": {
+   "equivalente": false,
+   "motivo": "medidas divergentes",
+   "linhas": 5,
+   "celulas_diferentes": 13,
+   "max_dif": {
+    "pedidos": 490.0,
+    "nota_media": 0.010000000000000231,
+    "pct_notas_baixas": 0.3999999999999915
+   }
+  },
+  "Q5": {
+   "equivalente": true,
+   "motivo": "ok",
+   "linhas": 1,
+   "celulas_diferentes": 0,
+   "max_dif": {
+    "clientes": 0.0,
+    "recompraram": 0.0,
+    "taxa_recompra": 0.0
+   }
+  }
+ },
+ "serie_semanal_max_dif": 0.0,
+ "origem_vs_destino_por_chave": {
+  "Q1": {
+   "equivalente": false,
+   "motivo": "medidas divergentes",
+   "linhas": 100,
+   "celulas_diferentes": 39,
+   "max_dif": {
+    "receita": 927.070000000007
+   }
+  },
+  "Q2": {
+   "equivalente": true,
+   "motivo": "ok",
+   "linhas": 10,
+   "celulas_diferentes": 0,
+   "max_dif": {
+    "receita": 0.0,
+    "pedidos": 0.0,
+    "preco_medio": 0.0
+   }
+  },
+  "Q3": {
+   "equivalente": false,
+   "motivo": "medidas divergentes",
+   "linhas": 27,
+   "celulas_diferentes": 28,
+   "max_dif": {
+    "pedidos_entregues": 4.0,
+    "pct_atraso": 0.1999999999999993,
+    "nota_media": 0.010000000000000675
+   }
+  },
+  "Q4": {
+   "equivalente": true,
+   "motivo": "ok",
+   "linhas": 5,
+   "celulas_diferentes": 0,
+   "max_dif": {
+    "pedidos": 0.0,
+    "nota_media": 0.0,
+    "pct_notas_baixas": 0.0
+   }
+  },
+  "Q5": {
+   "equivalente": true,
+   "motivo": "ok",
+   "linhas": 1,
+   "celulas_diferentes": 0,
+   "max_dif": {
+    "clientes": 0.0,
+    "recompraram": 0.0,
+    "taxa_recompra": 0.0
+   }
+  }
+ },
+ "mudanca_endereco": {
+  "clientes": 96096,
+  "clientes_multiplos_pedidos": 2997,
+  "clientes_mudaram_uf": 39,
+  "clientes_mudaram_cep": 250,
+  "pedidos_de_clientes_que_mudaram_uf": 83
+ },
+ "pedidos_uf_compra_diferente_dim": 43,
+ "valor_reatribuido": {
+  "total": 13449529.68,
+  "valor_uf_diferente": 5890.29,
+  "valor_regiao_diferente": 3806.91
+ },
+ "Q1_celulas": {
+  "n": 100,
+  "diferentes": 39,
+  "max_abs_R$": 927.07,
+  "max_abs_pct": 1.415,
+  "soma_abs_R$": 7074.66,
+  "soma_liquida_R$": 0.0
+ },
+ "Q3_ufs": {
+  "n": 27,
+  "ufs_com_pedidos_diferentes": 16,
+  "max_abs_pedidos": 4,
+  "max_abs_atraso_pp": 0.2,
+  "max_abs_nota": 0.01,
+  "soma_abs_pedidos": 30
+ },
+ "Q3_GO_MT": [
+  {
+   "uf": "GO",
+   "pedidos_entregues_compra": 1950,
+   "pct_atraso_compra": 6.6,
+   "nota_media_compra": 4.1,
+   "pedidos_entregues_atual": 1949,
+   "pct_atraso_atual": 6.5,
+   "nota_media_atual": 4.1,
+   "dif_pedidos": -1,
+   "dif_atraso_pp": -0.09999999999999964,
+   "dif_nota": 0.0
+  },
+  {
+   "uf": "MT",
+   "pedidos_entregues_compra": 885,
+   "pct_atraso_compra": 6.0,
+   "nota_media_compra": 4.14,
+   "pedidos_entregues_atual": 885,
+   "pct_atraso_atual": 6.1,
+   "nota_media_atual": 4.15,
+   "dif_pedidos": 0,
+   "dif_atraso_pp": 0.09999999999999964,
+   "dif_nota": 0.010000000000000675
+  },
+  {
+   "uf": "DF",
+   "pedidos_entregues_compra": 2074,
+   "pct_atraso_compra": 5.7,
+   "nota_media_compra": 4.13,
+   "pedidos_entregues_atual": 2071,
+   "pct_atraso_atual": 5.6,
+   "nota_media_atual": 4.14,
+   "dif_pedidos": -3,
+   "dif_atraso_pp": -0.10000000000000053,
+   "dif_nota": 0.009999999999999787
+  }
+ ],
+ "correcao_geografia_transacao": {
+  "Q1": {
+   "equivalente": true,
+   "motivo": "ok",
+   "linhas": 100,
+   "celulas_diferentes": 0,
+   "max_dif": {
+    "receita": 0.0
+   }
+  },
+  "Q3": {
+   "equivalente": true,
+   "motivo": "ok",
+   "linhas": 27,
+   "celulas_diferentes": 0,
+   "max_dif": {
+    "pedidos_entregues": 0.0,
+    "pct_atraso": 0.0,
+    "nota_media": 0.0
+   }
+  }
+ },
+ "testes_adicionais": {
+  "chaves_nulas_fato_vendas": 0,
+  "chaves_nulas_fato_pedidos": 0,
+  "orfaos_not_exists_vendas": 0,
+  "orfaos_not_exists_pedidos": 0,
+  "chave_natural_duplicada_fato_vendas": 0,
+  "chave_natural_duplicada_fato_pedidos": 0,
+  "pedidos_com_empate_ultima_avaliacao": 0,
+  "pedidos_multiplas_avaliacoes_notas_diferentes": 202,
+  "aprovacao_antes_da_compra": 0,
+  "entrega_antes_da_coleta": 23,
+  "entrega_antes_da_compra": 0,
+  "pesquisa_enviada_antes_da_entrega": 5101,
+  "diagnostico_avaliacao_respondida_antes_da_entrega": 4236,
+  "itens_sem_pedido_no_fato": 0,
+  "pedidos_sem_itens": 775
+ },
+ "benchmark_aleatorio": {
+  "Q1": {
+   "origem_mediana_ms": 82.66,
+   "dw_mediana_ms": 19.42,
+   "razao": 4.26,
+   "ic95_razao": [
+    3.71,
+    4.55
+   ],
+   "dw_geo_compra_mediana_ms": 32.7,
+   "razao_geo_compra": 2.53,
+   "ic95_razao_geo_compra": [
+    2.32,
+    2.7
+   ]
+  },
+  "Q2": {
+   "origem_mediana_ms": 73.73,
+   "dw_mediana_ms": 37.63,
+   "razao": 1.96,
+   "ic95_razao": [
+    1.73,
+    2.25
+   ]
+  },
+  "Q3": {
+   "origem_mediana_ms": 62.42,
+   "dw_mediana_ms": 14.15,
+   "razao": 4.41,
+   "ic95_razao": [
+    3.94,
+    5.04
+   ],
+   "dw_geo_compra_mediana_ms": 22.0,
+   "razao_geo_compra": 2.84,
+   "ic95_razao_geo_compra": [
+    2.42,
+    3.24
+   ]
+  },
+  "Q4": {
+   "origem_mediana_ms": 24.0,
+   "dw_mediana_ms": 7.95,
+   "razao": 3.02,
+   "ic95_razao": [
+    2.68,
+    3.3
+   ]
+  },
+  "Q5": {
+   "origem_mediana_ms": 51.48,
+   "dw_mediana_ms": 9.56,
+   "razao": 5.39,
+   "ic95_razao": [
+    4.95,
+    6.19
+   ]
+  }
+ },
+ "ambiente": {
+  "python": "3.13.16",
+  "duckdb": "1.5.6",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "sistema": "Linux-6.18.44-fc-v139-x86_64-with-glibc2.39",
+  "cpus": 2
+ }
+}

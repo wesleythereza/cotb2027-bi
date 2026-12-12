@@ -1,0 +1,15 @@
+caso,transformacao,esperado,original,contrato,original_correto,contrato_correto
+C01,Tabelas idênticas,aceitar,aceitar,aceitar,True,True
+C02,Linhas reordenadas,aceitar,rejeitar,aceitar,False,True
+C03,"Diferença de R$ 0,001",aceitar,aceitar,aceitar,True,True
+C04,Rótulos GO/SP trocados,rejeitar,aceitar,rejeitar,False,True
+C05,Acréscimo de R$ 1 em R$ 150,rejeitar,rejeitar,rejeitar,True,True
+C06,Redistribuição com total igual,rejeitar,rejeitar,rejeitar,True,True
+C07,Acréscimo de R$ 1 em R$ 1 milhão,rejeitar,aceitar,rejeitar,False,True
+C08,Chave duplicada,rejeitar,aceitar,rejeitar,False,True
+C09,Chave nula,rejeitar,aceitar,rejeitar,False,True
+C10,NaN correspondente nas medidas,rejeitar,aceitar,rejeitar,False,True
+C11,Linha ausente,rejeitar,rejeitar,rejeitar,True,True
+C12,Medida renomeada,rejeitar,aceitar,rejeitar,False,True
+C13,"Fronteira monetária (+R$ 0,006 em R$ 1 milhão)",rejeitar,aceitar,rejeitar,False,True
+C14,Escalar (Q5) com 2 linhas duplicadas,rejeitar,aceitar,rejeitar,False,True
